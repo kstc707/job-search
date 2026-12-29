@@ -130,6 +130,21 @@ Needs `pdftotext` (poppler-utils) for `gate`, Chromium for the filler (set `REA_
 Personal data (profile, instructions, resumes, job descriptions, ledger) lives in `runs/`,
 which is git-ignored because this repository is public.
 
+### Docker
+
+The `Dockerfile` packs Python, the requirements, `pdftotext` and Chromium into one image, so nothing
+above has to be installed by hand. `runs/` is never copied into the image (`.dockerignore`); it is
+mounted from your machine at run time, so your data stays on disk and out of the image.
+
+```bash
+docker build -t auto-apply .                                  # add --build-arg WITH_LATEX=true for LaTeX
+docker run --rm auto-apply                                    # runs the offline tests
+docker run --rm -v "$PWD/runs:/app/runs" auto-apply python -m auto_apply.cli list
+```
+
+On Linux, add `--user "$(id -u):$(id -g)"` to `docker run` so files the container writes to `runs/`
+belong to you.
+
 ## Tests
 
 Offline, with a made-up candidate:

@@ -1,0 +1,11 @@
+# Personal data never goes into the image: mount it with -v "$PWD/runs:/app/runs" instead.
+runs/
+.env
+*.env
+
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
